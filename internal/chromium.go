@@ -31,6 +31,10 @@ var chromiumBrowsers = map[string]chromiumBrowser{
 		userDataDir: "/Library/Application Support/Google/Chrome",
 		keyring:     &chromium.KeyringConfig{Browser: BrowserChrome, Account: "Chrome"},
 	},
+	BrowserCrest: {
+		userDataDir: "/Library/Application Support/Crest/Chromium",
+		keyring:     &chromium.KeyringConfig{Browser: BrowserCrest, Account: "com.pauldavis.crest", Storage: "Crest Safe Storage"},
+	},
 }
 
 // chromiumDefaultProfile is the directory name Chromium gives the first profile.

@@ -3,7 +3,7 @@
 ## Features
 
 - prints json be default
-- fetches cookies from Safari, Arc and Chrome
+- fetches cookies from Safari, Arc, Chrome and Crest
 
 ## Limitations
 
@@ -16,9 +16,11 @@
 - `cutter list [--browser <name>] [--profile <id>] [--domain <host>] [--format <name>]` **List cookies**
 - `cutter profiles [--browser <name>]` **List profiles**
 
-`--browser` accepts `safari` (default), `arc` or `chrome`. `--profile` takes the
-ID from `cutter profiles`, not the display name. Arc and Chrome IDs are profile
-directory names such as `Default` or `Profile 1`, so they need quoting.
+`--browser` accepts `safari` (default), `arc`, `chrome` or `crest`. `--profile`
+takes the ID from `cutter profiles`, not the display name. Arc and Chrome IDs are
+profile directory names such as `Default` or `Profile 1`, so they need quoting.
+Crest has no `Default` profile: each Space is a `Crest-<UUID>` directory, so
+`--browser crest` always needs `--profile`.
 `--format` accepts `json` (default) or `netscape`. `--domain` keeps only the
 cookies a browser would send to a host and its subdomains, so `youtube.com`
 also matches `.youtube.com` and `www.youtube.com`. Names are matched case
@@ -26,7 +28,7 @@ insensitively.
 
 ### Keychain
 
-Arc and Chrome encrypt cookie values with a key held in the login keychain, so
+Arc, Chrome and Crest encrypt cookie values with a key held in the login keychain, so
 macOS asks for permission the first time cutter reads them. **Always Allow** is
 safe here: the grant is tied to that one cutter binary and that one keychain
 entry, and no other program can use it. Upgrading cutter changes the binary, so
@@ -63,6 +65,12 @@ List Arc profiles, then read one of them
 ```
 cutter profiles --browser arc
 cutter list --browser arc --profile "Profile 1"
+```
+
+List Crest profiles (one per Space), then read one of them
+```
+cutter profiles --browser crest
+cutter list --browser crest --profile Crest-3F2504E0-4F89-11D3-9A0C-0305E82C3301
 ```
 
 Read Chrome cookies once, then filter repeatedly without a new keychain prompt
