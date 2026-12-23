@@ -15,9 +15,9 @@ Tools the devShell does not provide:
 
 kooky is pinned to the head commit of
 [browserutils/kooky#108](https://github.com/browserutils/kooky/pull/108), which
-adds `chromium.KeyringConfigArc`. Arc and Chrome hold their cookie keys under
-their own keychain entries, and the released kooky hardcodes "Chrome Safe
-Storage", so no tagged version can read Arc. Drop the pin once #108 ships in a
+adds `chromium.KeyringConfig`. Crest holds its cookie key under its own
+keychain entry, and the released kooky hardcodes "Chrome Safe Storage", so no
+tagged version can read Crest. Drop the pin once #108 ships in a
 release.
 
 After changing `go.mod` or `go.sum`, `vendorHash` in `flake.nix` no longer

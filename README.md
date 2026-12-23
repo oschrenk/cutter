@@ -3,7 +3,7 @@
 ## Features
 
 - prints json be default
-- fetches cookies from Safari, Arc, Chrome and Crest
+- fetches cookies from Safari, Chrome and Crest
 
 ## Limitations
 
@@ -16,8 +16,8 @@
 - `cutter list [--browser <name>] [--profile <id>] [--domain <host>] [--format <name>]` **List cookies**
 - `cutter profiles [--browser <name>]` **List profiles**
 
-`--browser` accepts `safari` (default), `arc`, `chrome` or `crest`. `--profile`
-takes the ID from `cutter profiles`, not the display name. Arc and Chrome IDs are
+`--browser` accepts `safari` (default), `chrome` or `crest`. `--profile`
+takes the ID from `cutter profiles`, not the display name. Chrome IDs are
 profile directory names such as `Default` or `Profile 1`, so they need quoting.
 Crest has no `Default` profile: each Space is a `Crest-<UUID>` directory, so
 `--browser crest` always needs `--profile`.
@@ -28,7 +28,7 @@ insensitively.
 
 ### Keychain
 
-Arc, Chrome and Crest encrypt cookie values with a key held in the login keychain, so
+Chrome and Crest encrypt cookie values with a key held in the login keychain, so
 macOS asks for permission the first time cutter reads them. **Always Allow** is
 safe here: the grant is tied to that one cutter binary and that one keychain
 entry, and no other program can use it. Upgrading cutter changes the binary, so
@@ -61,10 +61,10 @@ List cookies for a specific Safari profile
 cutter list --profile 59869AEE-3D5E-4F8C-87DF-8554461D5221
 ```
 
-List Arc profiles, then read one of them
+List Chrome profiles, then read one of them
 ```
-cutter profiles --browser arc
-cutter list --browser arc --profile "Profile 1"
+cutter profiles --browser chrome
+cutter list --browser chrome --profile "Profile 1"
 ```
 
 List Crest profiles (one per Space), then read one of them
@@ -81,13 +81,13 @@ jq -r '.[] | select(.domain==".github.com") | .name' cookies.json
 
 Feed cookies to yt-dlp, curl or wget, which read the Netscape format
 ```
-cutter list --browser arc --format netscape > cookies.txt
+cutter list --browser chrome --format netscape > cookies.txt
 yt-dlp --cookies cookies.txt 'https://www.youtube.com/watch?v=...'
 ```
 
 Export one site only, rather than handing the tool every cookie you have
 ```
-cutter list -b arc -d youtube.com -f netscape > yt-cookies.txt
+cutter list -b chrome -d youtube.com -f netscape > yt-cookies.txt
 ```
 
 That file holds live session tokens in plain text. Treat it like a password and

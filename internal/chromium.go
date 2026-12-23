@@ -20,13 +20,9 @@ type chromiumBrowser struct {
 	keyring     *chromium.KeyringConfig
 }
 
-// userDataDir is relative to the home directory. Arc nests its profiles under
-// "User Data"; Chrome on macOS puts them directly in the application directory.
+// userDataDir is relative to the home directory. Chrome on macOS puts its
+// profiles directly in the application directory; Crest nests them under "Chromium".
 var chromiumBrowsers = map[string]chromiumBrowser{
-	BrowserArc: {
-		userDataDir: "/Library/Application Support/Arc/User Data",
-		keyring:     chromium.KeyringConfigArc,
-	},
 	BrowserChrome: {
 		userDataDir: "/Library/Application Support/Google/Chrome",
 		keyring:     &chromium.KeyringConfig{Browser: BrowserChrome, Account: "Chrome"},

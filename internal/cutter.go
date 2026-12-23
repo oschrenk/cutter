@@ -20,20 +20,19 @@ func NewInstance() Cutter {
 // Browser identifiers accepted by List and Profiles.
 const (
 	BrowserSafari = "safari"
-	BrowserArc    = "arc"
 	BrowserChrome = "chrome"
 	BrowserCrest  = "crest"
 )
 
 func (cutter *Cutter) List(browser string, profile string) []Cookie {
-	// Browser names are matched case insensitively, so --browser Arc works.
+	// Browser names are matched case insensitively, so --browser Chrome works.
 	switch b := strings.ToLower(browser); b {
 	case "", BrowserSafari:
 		return cutter.safari(profile)
-	case BrowserArc, BrowserChrome, BrowserCrest:
+	case BrowserChrome, BrowserCrest:
 		return cutter.chromiumCookies(b, profile)
 	default:
-		log.Fatalf("Unknown browser '%s'. Use '%s', '%s', '%s' or '%s'.", browser, BrowserSafari, BrowserArc, BrowserChrome, BrowserCrest)
+		log.Fatalf("Unknown browser '%s'. Use '%s', '%s' or '%s'.", browser, BrowserSafari, BrowserChrome, BrowserCrest)
 		return nil
 	}
 }
@@ -42,10 +41,10 @@ func (cutter *Cutter) Profiles(browser string) []Profile {
 	switch b := strings.ToLower(browser); b {
 	case "", BrowserSafari:
 		return cutter.safariProfiles()
-	case BrowserArc, BrowserChrome, BrowserCrest:
+	case BrowserChrome, BrowserCrest:
 		return cutter.chromiumProfiles(b)
 	default:
-		log.Fatalf("Unknown browser '%s'. Use '%s', '%s', '%s' or '%s'.", browser, BrowserSafari, BrowserArc, BrowserChrome, BrowserCrest)
+		log.Fatalf("Unknown browser '%s'. Use '%s', '%s' or '%s'.", browser, BrowserSafari, BrowserChrome, BrowserCrest)
 		return nil
 	}
 }
