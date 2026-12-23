@@ -1,3 +1,4 @@
 .release/
 cutter
 tmp/
+/result
